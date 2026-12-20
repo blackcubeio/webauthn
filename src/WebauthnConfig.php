@@ -24,11 +24,11 @@ use Psr\Http\Message\ServerRequestInterface;
 class WebauthnConfig
 {
     public function __construct(
-        private readonly ?string $rpId = null,
-        private readonly ?string $origin = null,
-        private readonly int $timeout = 60000,
-        private readonly int $challengeLength = 32,
-        private readonly int $challengeTtl = 120,
+        protected readonly ?string $rpId = null,
+        protected readonly ?string $origin = null,
+        protected readonly int $timeout = 60000,
+        protected readonly int $challengeLength = 32,
+        protected readonly int $challengeTtl = 120,
     ) {
     }
 

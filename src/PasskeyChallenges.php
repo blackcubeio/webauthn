@@ -29,8 +29,8 @@ class PasskeyChallenges
     protected const CACHE_KEY_PREFIX = 'webauthn_challenge_';
 
     public function __construct(
-        private readonly CacheInterface $cache,
-        private readonly WebauthnConfig $webauthnConfig,
+        protected readonly CacheInterface $cache,
+        protected readonly WebauthnConfig $webauthnConfig,
     ) {
     }
 

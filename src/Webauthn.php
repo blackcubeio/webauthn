@@ -66,11 +66,11 @@ class Webauthn
         RS256::ID,
     ];
 
-    private SerializerInterface $serializer;
+    protected SerializerInterface $serializer;
 
     public function __construct(
-        private readonly WebauthnConfig $webauthnConfig,
-        private readonly LoggerInterface $logger,
+        protected readonly WebauthnConfig $webauthnConfig,
+        protected readonly LoggerInterface $logger,
     ) {
         $attestationStatementSupportManager = AttestationStatementSupportManager::create();
         $attestationStatementSupportManager->add(NoneAttestationStatementSupport::create());
@@ -248,7 +248,7 @@ class Webauthn
     /**
      * @param array<array{id: string, transports: string[]}> $enrolledCredentials
      */
-    private function buildCreationOptions(
+    protected function buildCreationOptions(
         string $challenge,
         string $userHandle,
         string $userName,
@@ -288,7 +288,7 @@ class Webauthn
         );
     }
 
-    private function buildRequestOptions(
+    protected function buildRequestOptions(
         string $challenge,
         ?ServerRequestInterface $request,
     ): PublicKeyCredentialRequestOptions {
@@ -304,7 +304,7 @@ class Webauthn
     /**
      * The ceremony steps: the origin is compared to the configured one, and the algorithms are those offered.
      */
-    private function buildCeremonyStepManagerFactory(?ServerRequestInterface $request): CeremonyStepManagerFactory
+    protected function buildCeremonyStepManagerFactory(?ServerRequestInterface $request): CeremonyStepManagerFactory
     {
         $ceremonyStepManagerFactory = new CeremonyStepManagerFactory();
         $ceremonyStepManagerFactory->setAllowedOrigins([
@@ -320,7 +320,7 @@ class Webauthn
     /**
      * @param array<string, mixed> $credential
      */
-    private function toPublicKeyCredential(array $credential): PublicKeyCredential
+    protected function toPublicKeyCredential(array $credential): PublicKeyCredential
     {
         return $this->serializer->deserialize(
             json_encode($credential, JSON_THROW_ON_ERROR),
@@ -332,7 +332,7 @@ class Webauthn
     /**
      * @return array<string, mixed>
      */
-    private function toArray(PublicKeyCredentialCreationOptions|PublicKeyCredentialRequestOptions $options): array
+    protected function toArray(PublicKeyCredentialCreationOptions|PublicKeyCredentialRequestOptions $options): array
     {
         $json = $this->serializer->serialize($options, 'json', [
             AbstractObjectNormalizer::SKIP_NULL_VALUES => true,

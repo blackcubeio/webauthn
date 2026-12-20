@@ -11,7 +11,7 @@
 composer require blackcube/webauthn
 ```
 
-The archive excludes `tests`, `codeception.yml`, `composer.lock` and the dot files (`.gitattributes`); `src/` (with `ExternalData/`), `config/`, `samples/`, `docs/`, `llm-doc/` and `CHANGELOG.md` are shipped.
+The archive excludes `tests`, `codeception.yml`, `composer.lock`, `docs/blackcube` and the dot files (`.gitattributes`); `src/` (with `ExternalData/`), `config/`, `samples/`, `docs/`, `llm-doc/` and `CHANGELOG.md` are shipped.
 
 ## Configuration plugin
 

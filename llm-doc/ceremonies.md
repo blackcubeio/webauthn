@@ -2,7 +2,7 @@
 
 ## Webauthn
 
-`new Webauthn(WebauthnConfig $webauthnConfig, LoggerInterface $logger)` (`src/Webauthn.php:71-79`); the serializer only knows the `none` attestation statement.
+`new Webauthn(WebauthnConfig $webauthnConfig, LoggerInterface $logger)` (`src/Webauthn.php:70-78`); the serializer only knows the `none` attestation statement.
 
 | Method | Return | Note |
 |---|---|---|
@@ -10,11 +10,11 @@
 | `getRequestOptions(string $challenge, ?ServerRequestInterface $request = null)` | `array` (PublicKeyCredentialRequestOptionsJSON) | `allowCredentials` empty: discoverable keys |
 | `verifyRegistration(array $credential, string $challenge, string $userHandle, string $userName, string $userDisplayName, ?ServerRequestInterface $request = null)` | `?CredentialRecord` | `$credential` = `RegistrationResponseJSON` as an array; same user values as the options |
 | `verifyAuthentication(array $credential, string $challenge, CredentialRecord $credentialRecord, ?ServerRequestInterface $request = null)` | `?CredentialRecord` | the returned record carries the new `counter` |
-| `createCredentialRecord(string $credentialId, string $credentialPublicKey, string $userHandle, int $counter, array $transports = [], ?string $aaguid = null, string $type = 'public-key', string $attestationType = 'none')` | `CredentialRecord` | all strings base64url except `aaguid` (RFC 4122) and `type`/`attestationType`; `null` aaguid → all zeros (`src/Webauthn.php:220-246`) |
+| `createCredentialRecord(string $credentialId, string $credentialPublicKey, string $userHandle, int $counter, array $transports = [], ?string $aaguid = null, string $type = 'public-key', string $attestationType = 'none')` | `CredentialRecord` | all strings base64url except `aaguid` (RFC 4122) and `type`/`attestationType`; `null` aaguid → all zeros (`src/Webauthn.php:219-245`) |
 
 `$request` serves `WebauthnConfig::getRpId()`/`getOrigin()` when the params leave them `null`.
 
-Options (`src/Webauthn.php:251-302`): `rp` = `{name: '', id: rpId}`, `pubKeyCredParams` from `ALGORITHMS`, `authenticatorSelection` = `{authenticatorAttachment: none preference, userVerification: required, residentKey: required}`, `attestation: none`, `extensions: {credProps: true}`, `timeout` = `WebauthnConfig::getTimeout()`. Verification (`:307-318`): allowed origin = `getOrigin($request)`, algorithm manager Ed25519 + ES256 + RS256.
+Options (`src/Webauthn.php:250-301`): `rp` = `{name: '', id: rpId}`, `pubKeyCredParams` from `ALGORITHMS`, `authenticatorSelection` = `{authenticatorAttachment: none preference, userVerification: required, residentKey: required}`, `attestation: none`, `extensions: {credProps: true}`, `timeout` = `WebauthnConfig::getTimeout()`. Verification (`:306-317`): allowed origin = `getOrigin($request)`, algorithm manager Ed25519 + ES256 + RS256.
 
 ## WebauthnConfig
 

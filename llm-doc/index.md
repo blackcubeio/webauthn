@@ -8,7 +8,7 @@
 |---|---|
 | Package | `blackcube/webauthn` (`composer.json:2`) |
 | Namespace | `Blackcube\Webauthn` (`composer.json:49-53`) |
-| Classes | `Webauthn` (`src/Webauthn.php:58`), `WebauthnConfig` (`src/WebauthnConfig.php:24`), `PasskeyChallenges` (`src/PasskeyChallenges.php:28`), `PendingChallenge` (`src/PendingChallenge.php:20`), `Enums\ChallengePurpose` enum `Enrol`/`Login` (`src/Enums/ChallengePurpose.php:22-23`), `Interfaces\PasskeyInterface` (`src/Interfaces/PasskeyInterface.php`), `Models\AbstractPasskey` (`src/Models/AbstractPasskey.php:31`), `Models\PasskeyDevice` (`src/Models/PasskeyDevice.php:28`), `Middlewares\AbstractPasskeyMiddleware` (`src/Middlewares/AbstractPasskeyMiddleware.php:37`), `Commands\RefreshDevicesCommand` (`src/Commands/RefreshDevicesCommand.php:37`) |
+| Classes | `Webauthn` (`src/Webauthn.php:57`), `WebauthnConfig` (`src/WebauthnConfig.php:24`), `PasskeyChallenges` (`src/PasskeyChallenges.php:28`), `PendingChallenge` (`src/PendingChallenge.php:20`), `Enums\ChallengePurpose` enum `Enrol`/`Login` (`src/Enums/ChallengePurpose.php:22-23`), `Interfaces\PasskeyInterface` (`src/Interfaces/PasskeyInterface.php`), `Models\AbstractPasskey` (`src/Models/AbstractPasskey.php:31`), `Models\PasskeyDevice` (`src/Models/PasskeyDevice.php:28`), `Middlewares\AbstractPasskeyMiddleware` (`src/Middlewares/AbstractPasskeyMiddleware.php:37`), `Commands\RefreshDevicesCommand` (`src/Commands/RefreshDevicesCommand.php:37`) |
 | Samples (namespace `App\`, not autoloaded) | `samples/Migrations/M000000000000CreatePasskeys.php`, `samples/Migrations/M000000000001CreatePasskeyDevices.php`, `samples/Models/Passkey.php`, `samples/Middlewares/PasskeyMiddleware.php` |
 | Data | `src/ExternalData/combined_aaguid.json` (AAGUID registry, 321 models, 5 723 115 bytes) |
 | Defaults | `timeout` 60000 ms, `challengeLength` 32 bytes, `challengeTtl` 120 s, `rpId` from the request host else `localhost`, `origin` from the request else `https://<rpId>` (`src/WebauthnConfig.php:26-66`, `config/common/di.php:16-25`) |
@@ -18,12 +18,12 @@
 
 ## Rules
 
-- Bytes cross the wire and are stored in base64url without padding: challenge, credential id, public key, user handle. Options are answered as arrays in the JSON forms of the browser API (`Webauthn::toArray()`, `src/Webauthn.php:335`).
-- Algorithms EdDSA (-8), ES256 (-7), RS256 (-257), in this order, offered and verified (`src/Webauthn.php:63-67`, `:307-318`). User verification required, resident key required, attestation `none`, `credProps` at enrolment, relying party name `''` (`src/Webauthn.php:251-302`).
+- Bytes cross the wire and are stored in base64url without padding: challenge, credential id, public key, user handle. Options are answered as arrays in the JSON forms of the browser API (`Webauthn::toArray()`, `src/Webauthn.php:334`).
+- Algorithms EdDSA (-8), ES256 (-7), RS256 (-257), in this order, offered and verified (`src/Webauthn.php:62-66`, `:306-317`). User verification required, resident key required, attestation `none`, `credProps` at enrolment, relying party name `''` (`src/Webauthn.php:250-301`).
 - A verification uses the challenge the caller gives — the server's copy, from `PasskeyChallenges::take()` — never the one inside `clientDataJSON`.
 - `take()` deletes the challenge at its first read, verified or not (`src/PasskeyChallenges.php:60-71`); the purpose is part of the cache key (`:76-79`): a challenge issued for `Enrol` is not found for `Login`.
 - The cache must outlive the request: the `ArrayCache` that `yiisoft/cache` defines as the PSR-16 handler loses every challenge; the application defines a persistent one, tests use `new Cache(new RedisCache(...))`.
-- A refused ceremony is `null`, never an exception: `verifyRegistration()` (`src/Webauthn.php:132-171`), `verifyAuthentication()` (`:180-212`); the reason is logged as a warning (`:162`, `:165`, `:203`, `:206`).
+- A refused ceremony is `null`, never an exception: `verifyRegistration()` (`src/Webauthn.php:131-170`), `verifyAuthentication()` (`:179-211`); the reason is logged as a warning (`:161`, `:164`, `:202`, `:205`).
 - The owner of a passkey is the application's: `getOwnerId()`, `setOwnerId()` (`int|string`) and static `queryByOwnerId()` are abstract in `AbstractPasskey`; the sample maps them on `userId bigint`.
 - No foreign key from `passkeys.aaguid` to `passkeyDevices`: the AAGUID is resolved when shown.
 - Nothing is `final`, every member is `protected` or `public`: the application extends instead of configuring.

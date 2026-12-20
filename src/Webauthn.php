@@ -43,8 +43,7 @@ use Webauthn\Util\Base64;
 
 /**
  * The two WebAuthn ceremonies: the options the browser gives the authenticator, and the verification of what the
- * authenticator returns. Everything crosses the wire in the JSON forms of the browser API, bytes in base64url: the
- * contract shared with the NestJS and Rust packages.
+ * authenticator returns. Everything crosses the wire in the JSON forms of the browser API, bytes in base64url.
  *
  * User verification is required and the key is discoverable (resident), so that a login needs no user name. No
  * attestation is asked: the hardware is not judged, the key is recognised. A verification never trusts the challenge

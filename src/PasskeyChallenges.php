@@ -75,6 +75,6 @@ class PasskeyChallenges
      */
     protected function buildCacheKey(string $challenge, ChallengePurpose $challengePurpose): string
     {
-        return self::CACHE_KEY_PREFIX . $challengePurpose->value . '_' . hash('sha256', $challenge);
+        return static::CACHE_KEY_PREFIX . $challengePurpose->value . '_' . hash('sha256', $challenge);
     }
 }

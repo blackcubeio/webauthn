@@ -1,6 +1,6 @@
 {
     "name": "blackcube/webauthn",
-    "description": "Passkeys for Yii3: WebAuthn ceremony options and verification, with the JSON contract shared by the NestJS and Rust packages",
+    "description": "Passkeys for Yii3: WebAuthn ceremony options and verification",
     "keywords": [
         "yii",
         "webauthn",

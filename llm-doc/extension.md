@@ -10,14 +10,13 @@ The package is built to be extended, not configured: nothing is `final`, members
 | `AbstractPasskeyMiddleware` | `getPasskey()`, `refuse()` | `verify()` (other body shape), `withPasskey()` (other attribute), `PASSKEY_ATTRIBUTE`, the constructor (inject what `refuse()` needs, forward the three parent arguments) |
 | `PasskeyDevice` | | `tableName()`, more columns |
 | `RefreshDevicesCommand` | | `getPasskeyDeviceClass()` (its own `PasskeyDevice`), `readRegistry()` (another registry), `cleanIcons()`, `writeIcon()`, `saveDevices()`; register it under `webauthn:refreshDevices` in the console params of the application |
-| `PasskeyChallenges` | | `buildCacheKey()`, `issue()`, `take()`; `$cache` and `$webauthnConfig` are protected (the tests add `keep()` this way) |
+| `PasskeyChallenges` | | `CACHE_KEY_PREFIX` (read through `static::`, `src/PasskeyChallenges.php:78`), `buildCacheKey()`, `issue()`, `take()`; `$cache` and `$webauthnConfig` are protected (the tests add `keep()` this way) |
 | `Webauthn` | | `buildCreationOptions()`, `buildRequestOptions()`, `buildCeremonyStepManagerFactory()` (origins, algorithms), `toPublicKeyCredential()`, `toArray()` |
 | `WebauthnConfig` | | the getters (e.g. several origins from one setting) |
 
 A class extended in the application is registered in its DI under the package class (`Webauthn::class`, `PasskeyChallenges::class`, `WebauthnConfig::class`) to replace it everywhere.
 
-Limits measured in the code:
-- `PasskeyChallenges::buildCacheKey()` reads `self::CACHE_KEY_PREFIX` (`src/PasskeyChallenges.php:78`): overriding the constant has no effect, override `buildCacheKey()`.
+Limit measured in the code:
 - `AbstractPasskey`: redeclaring `dateCreate`/`dateUpdate` in the child drops the date attributes.
 
 ## Changing the package

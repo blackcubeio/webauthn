@@ -11,3 +11,4 @@
 /tests           export-ignore
 /codeception.yml export-ignore
 /composer.lock   export-ignore
+/docs/blackcube  export-ignore

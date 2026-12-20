@@ -29,6 +29,7 @@
         "psr/http-server-middleware": "^1.0",
         "psr/log": "^3.0",
         "psr/simple-cache": "^2.0 || ^3.0",
+        "symfony/console": "^5.4 || ^6.0 || ^7.0 || ^8.0",
         "web-auth/webauthn-lib": "^5.3",
         "yiisoft/active-record": "^1.1",
         "yiisoft/db": "^2.1",

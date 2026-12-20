@@ -12,6 +12,9 @@ return [
     'config-plugin' => [
         'params' => 'common/params.php',
         'di' => 'common/di.php',
+        'params-console' => [
+            'console/params.php',
+        ],
     ],
     'config-plugin-options' => [
         'source-directory' => 'config',

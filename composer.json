@@ -1,0 +1,71 @@
+{
+    "name": "blackcube/webauthn",
+    "description": "Passkeys for Yii3: WebAuthn ceremony options and verification",
+    "keywords": [
+        "yii",
+        "webauthn",
+        "passkey",
+        "fido2"
+    ],
+    "type": "library",
+    "license": "BSD-3-Clause",
+    "readme": "README.md",
+    "homepage": "https://github.com/blackcubeio/webauthn",
+    "support": {
+        "issues": "https://github.com/blackcubeio/webauthn/issues",
+        "source": "https://github.com/blackcubeio/webauthn"
+    },
+    "authors": [
+        {
+            "name": "Philippe Gaultier",
+            "email": "philippe@blackcube.io"
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^8.2",
+        "psr/http-message": "^2.0",
+        "psr/http-server-middleware": "^1.0",
+        "psr/log": "^3.0",
+        "web-auth/webauthn-lib": "^5.3",
+        "yiisoft/active-record": "^1.1",
+        "yiisoft/cache": "^3.2",
+        "yiisoft/db": "^2.1",
+        "yiisoft/event-dispatcher": "^1.1",
+        "yiisoft/log": "^2.2",
+        "yiisoft/yii-console": "^2.4"
+    },
+    "require-dev": {
+        "codeception/codeception": "^5.3",
+        "codeception/module-asserts": "^3.3",
+        "httpsoft/http-message": "^1.1",
+        "vlucas/phpdotenv": "^5.8",
+        "yiisoft/cache-redis": "^2.0",
+        "yiisoft/db-migration": "^2.2",
+        "yiisoft/db-mysql": "^2.0",
+        "yiisoft/test-support": "^3.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blackcube\\Webauthn\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Blackcube\\Webauthn\\Tests\\": "tests"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-devel": "1.x-dev"
+        },
+        "config-plugin-file": "config/configuration.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2"
+        }
+    }
+}

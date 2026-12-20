@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace Blackcube\Webauthn\Tests\Support;
 
-use Blackcube\Webauthn\ChallengePurpose;
+use Blackcube\Webauthn\Enums\ChallengePurpose;
 use Blackcube\Webauthn\PasskeyChallenges;
 
 /**
@@ -25,7 +25,7 @@ class ReferencePasskeyChallenges extends PasskeyChallenges
 {
     public function keep(string $challenge, ChallengePurpose $challengePurpose, int|string|null $userId = null): void
     {
-        $this->cache->set($this->buildCacheKey($challenge, $challengePurpose), [
+        $this->cache->psr()->set($this->buildCacheKey($challenge, $challengePurpose), [
             'userId' => $userId,
         ], $this->webauthnConfig->getChallengeTtl());
     }

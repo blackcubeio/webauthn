@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace Blackcube\Webauthn\Middlewares;
 
-use Blackcube\Webauthn\ChallengePurpose;
+use Blackcube\Webauthn\Enums\ChallengePurpose;
 use Blackcube\Webauthn\Interfaces\PasskeyInterface;
 use Blackcube\Webauthn\PasskeyChallenges;
 use Blackcube\Webauthn\Webauthn;

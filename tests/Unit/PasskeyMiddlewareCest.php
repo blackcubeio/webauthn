@@ -12,7 +12,7 @@ namespace Blackcube\Webauthn\Tests\Unit;
 
 use App\Middlewares\PasskeyMiddleware;
 use App\Models\Passkey;
-use Blackcube\Webauthn\ChallengePurpose;
+use Blackcube\Webauthn\Enums\ChallengePurpose;
 use Blackcube\Webauthn\Interfaces\PasskeyInterface;
 use Blackcube\Webauthn\Tests\Support\MysqlHelper;
 use Blackcube\Webauthn\Tests\Support\ReferenceCeremonies;
@@ -21,12 +21,14 @@ use Blackcube\Webauthn\Tests\Support\ReferencePasskeys;
 use Blackcube\Webauthn\Tests\Support\UnitTester;
 use Blackcube\Webauthn\Webauthn;
 use Blackcube\Webauthn\WebauthnConfig;
-use Nyholm\Psr7\Factory\Psr17Factory;
+use HttpSoft\Message\ResponseFactory;
+use HttpSoft\Message\ServerRequestFactory;
 use Predis\Client;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\NullLogger;
+use Yiisoft\Cache\Cache;
 use Yiisoft\Cache\Redis\RedisCache;
 use Yiisoft\Db\Connection\ConnectionProvider;
 
@@ -158,7 +160,7 @@ class PasskeyMiddlewareCest
     public function testBodyWithoutCredentialIsRefused(UnitTester $I): void
     {
         $signInHandler = $this->createSignInHandler();
-        $request = (new Psr17Factory())->createServerRequest('POST', ReferenceCeremonies::ORIGIN . '/auth/passkeys/token');
+        $request = (new ServerRequestFactory())->createServerRequest('POST', ReferenceCeremonies::ORIGIN . '/auth/passkeys/token');
 
         $response = $this->createPasskeyMiddleware()->process($request, $signInHandler);
 
@@ -173,7 +175,7 @@ class PasskeyMiddlewareCest
         return new PasskeyMiddleware(
             new Webauthn($webauthnConfig, new NullLogger()),
             $this->createPasskeyChallenges(),
-            new Psr17Factory()
+            new ResponseFactory()
         );
     }
 
@@ -185,12 +187,12 @@ class PasskeyMiddlewareCest
             'port' => 6379,
         ]));
 
-        return new ReferencePasskeyChallenges($redisCache, new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
+        return new ReferencePasskeyChallenges(new Cache($redisCache), new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
     }
 
     private function createLoginRequest(string $challenge, array $credential): ServerRequestInterface
     {
-        $request = (new Psr17Factory())->createServerRequest('POST', ReferenceCeremonies::ORIGIN . '/auth/passkeys/token');
+        $request = (new ServerRequestFactory())->createServerRequest('POST', ReferenceCeremonies::ORIGIN . '/auth/passkeys/token');
 
         return $request->withParsedBody([
             'challenge' => $challenge,
@@ -210,7 +212,7 @@ class PasskeyMiddlewareCest
             {
                 $this->passkey = $request->getAttribute('passkey');
 
-                return (new Psr17Factory())->createResponse(200);
+                return (new ResponseFactory())->createResponse(200);
             }
         };
     }

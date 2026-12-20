@@ -10,12 +10,13 @@ declare(strict_types=1);
 
 namespace Blackcube\Webauthn\Tests\Unit;
 
-use Blackcube\Webauthn\ChallengePurpose;
+use Blackcube\Webauthn\Enums\ChallengePurpose;
 use Blackcube\Webauthn\PasskeyChallenges;
 use Blackcube\Webauthn\PendingChallenge;
 use Blackcube\Webauthn\Tests\Support\UnitTester;
 use Blackcube\Webauthn\WebauthnConfig;
 use Predis\Client;
+use Yiisoft\Cache\Cache;
 use Yiisoft\Cache\Redis\RedisCache;
 
 /**
@@ -88,6 +89,6 @@ class PasskeyChallengesCest
         ]));
         $webauthnConfig = new WebauthnConfig('webauthn.test', 'https://webauthn.test', 60000, 32, $challengeTtl);
 
-        return new PasskeyChallenges($redisCache, $webauthnConfig);
+        return new PasskeyChallenges(new Cache($redisCache), $webauthnConfig);
     }
 }

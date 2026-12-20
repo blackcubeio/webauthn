@@ -8,7 +8,7 @@ declare(strict_types=1);
  * @link https://www.blackcube.io
  */
 
-namespace Blackcube\Webauthn;
+namespace Blackcube\Webauthn\Enums;
 
 /**
  * What a challenge is issued for: a registration challenge logs nobody in, and a login challenge enrols no key.

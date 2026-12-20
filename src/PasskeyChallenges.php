@@ -10,7 +10,8 @@ declare(strict_types=1);
 
 namespace Blackcube\Webauthn;
 
-use Psr\SimpleCache\CacheInterface;
+use Blackcube\Webauthn\Enums\ChallengePurpose;
+use Yiisoft\Cache\CacheInterface;
 
 /**
  * The challenges waiting for their ceremony. A challenge is drawn by the server, handed to the browser, and it is this
@@ -45,7 +46,7 @@ class PasskeyChallenges
         $challengeBytes = random_bytes($this->webauthnConfig->getChallengeLength());
         $base64Challenge = strtr(base64_encode($challengeBytes), '+/', '-_');
         $challenge = rtrim($base64Challenge, '=');
-        $this->cache->set($this->buildCacheKey($challenge, $challengePurpose), [
+        $this->cache->psr()->set($this->buildCacheKey($challenge, $challengePurpose), [
             'userId' => $userId,
         ], $this->webauthnConfig->getChallengeTtl());
 
@@ -60,9 +61,9 @@ class PasskeyChallenges
     {
         $pendingChallenge = null;
         $cacheKey = $this->buildCacheKey($challenge, $challengePurpose);
-        $keptChallenge = $this->cache->get($cacheKey);
+        $keptChallenge = $this->cache->psr()->get($cacheKey);
         if (is_array($keptChallenge) === true) {
-            $this->cache->delete($cacheKey);
+            $this->cache->psr()->delete($cacheKey);
             $pendingChallenge = new PendingChallenge($keptChallenge['userId']);
         }
 

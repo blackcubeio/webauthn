@@ -15,8 +15,8 @@ use Blackcube\Webauthn\Commands\RefreshDevicesCommand;
 use Blackcube\Webauthn\Models\PasskeyDevice;
 use Blackcube\Webauthn\Tests\Support\MysqlHelper;
 use Blackcube\Webauthn\Tests\Support\UnitTester;
-use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+use Yiisoft\Yii\Console\ExitCode;
 use Yiisoft\Db\Connection\ConnectionProvider;
 use Yiisoft\Db\Migration\Informer\NullMigrationInformer;
 use Yiisoft\Db\Migration\Migrator;
@@ -66,7 +66,7 @@ class RefreshDevicesCest
             'path' => $iconDirectory,
         ]);
 
-        $I->assertSame(Command::SUCCESS, $status);
+        $I->assertSame(ExitCode::OK, $status);
         $I->assertSame(self::REGISTRY_DEVICES, (int) PasskeyDevice::query()->count());
         $I->assertCount(self::REGISTRY_ICONS, $this->listIcons($iconDirectory));
         foreach ($registry as $aaguid => $registryEntry) {
@@ -95,7 +95,7 @@ class RefreshDevicesCest
             'path' => $iconDirectory,
         ]);
 
-        $I->assertSame(Command::SUCCESS, $status);
+        $I->assertSame(ExitCode::OK, $status);
         $I->assertNull(PasskeyDevice::getByAaguid($goneAaguid));
         $I->assertFileDoesNotExist($iconDirectory . '/' . $goneAaguid . '_light.png');
         $I->assertFileExists($iconDirectory . '/notes.txt');
@@ -114,7 +114,7 @@ class RefreshDevicesCest
             'path' => $filePath,
         ]);
 
-        $I->assertSame(Command::FAILURE, $status);
+        $I->assertSame(ExitCode::UNSPECIFIED_ERROR, $status);
         $I->assertStringContainsString('cannot be written', $commandTester->getDisplay());
     }
 

@@ -11,10 +11,12 @@ declare(strict_types=1);
 namespace Blackcube\Webauthn\Commands;
 
 use Blackcube\Webauthn\Models\PasskeyDevice;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Yiisoft\Yii\Console\ExitCode;
 
 /**
  * Refreshes the catalogue of authenticator models from the AAGUID registry shipped in the package
@@ -28,6 +30,10 @@ use Symfony\Component\Console\Output\OutputInterface;
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
+#[AsCommand(
+    name: 'webauthn:refreshDevices',
+    description: 'Refreshes the passkey devices and their icons from the AAGUID registry',
+)]
 class RefreshDevicesCommand extends Command
 {
     protected const REGISTRY_FILE = __DIR__ . '/../ExternalData/combined_aaguid.json';
@@ -37,14 +43,12 @@ class RefreshDevicesCommand extends Command
 
     protected function configure(): void
     {
-        $this->setName('webauthn:refreshDevices');
-        $this->setDescription('Refreshes the passkey devices and their icons from the AAGUID registry');
         $this->addArgument('path', InputArgument::REQUIRED, 'The directory where the icons are written');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $status = Command::FAILURE;
+        $status = ExitCode::UNSPECIFIED_ERROR;
         $iconDirectory = rtrim((string) $input->getArgument('path'), '/');
         if (file_exists($iconDirectory) === false) {
             mkdir($iconDirectory, 0755, true);
@@ -70,7 +74,7 @@ class RefreshDevicesCommand extends Command
             $removedDevices = $this->saveDevices($devices);
             $output->writeln('Icons removed: ' . $removedIcons . ', icons written: ' . $writtenIcons);
             $output->writeln('Devices saved: ' . count($devices) . ', devices removed: ' . $removedDevices);
-            $status = Command::SUCCESS;
+            $status = ExitCode::OK;
         }
 
         return $status;

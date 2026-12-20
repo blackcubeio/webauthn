@@ -20,6 +20,7 @@ return [
             'origin' => $params['blackcube/webauthn']['origin'] ?? null,
             'timeout' => $params['blackcube/webauthn']['timeout'] ?? 60000,
             'challengeLength' => $params['blackcube/webauthn']['challengeLength'] ?? 32,
+            'challengeTtl' => $params['blackcube/webauthn']['challengeTtl'] ?? 120,
         ],
     ],
 ];

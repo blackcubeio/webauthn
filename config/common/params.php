@@ -14,5 +14,6 @@ return [
         'origin' => null,
         'timeout' => null,
         'challengeLength' => null,
+        'challengeTtl' => null,
     ],
 ];

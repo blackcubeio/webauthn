@@ -28,6 +28,7 @@ class WebauthnConfig
         private readonly ?string $origin = null,
         private readonly int $timeout = 60000,
         private readonly int $challengeLength = 32,
+        private readonly int $challengeTtl = 120,
     ) {
     }
 
@@ -80,5 +81,13 @@ class WebauthnConfig
     public function getChallengeLength(): int
     {
         return $this->challengeLength;
+    }
+
+    /**
+     * How long an issued challenge stays valid, in seconds: the time of the ceremony and of the round trip.
+     */
+    public function getChallengeTtl(): int
+    {
+        return $this->challengeTtl;
     }
 }

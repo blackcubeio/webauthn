@@ -20,11 +20,11 @@ namespace Blackcube\Webauthn;
 class PendingChallenge
 {
     public function __construct(
-        private readonly ?int $userId,
+        private readonly int|string|null $userId,
     ) {
     }
 
-    public function getUserId(): ?int
+    public function getUserId(): int|string|null
     {
         return $this->userId;
     }

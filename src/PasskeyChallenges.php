@@ -37,10 +37,10 @@ class PasskeyChallenges
     /**
      * Draws a challenge for this purpose and keeps it for challengeTtl seconds.
      *
-     * @param int|null $userId the user who enrols, null for a login
+     * @param int|string|null $userId the owner who enrols, as the application identifies it, null for a login
      * @return string the challenge, base64url
      */
-    public function issue(ChallengePurpose $challengePurpose, ?int $userId = null): string
+    public function issue(ChallengePurpose $challengePurpose, int|string|null $userId = null): string
     {
         $challengeBytes = random_bytes($this->webauthnConfig->getChallengeLength());
         $base64Challenge = strtr(base64_encode($challengeBytes), '+/', '-_');

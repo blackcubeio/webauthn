@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+Initial release.
+
+- `Webauthn`: registration and login options in the JSON forms of the browser API (`getCreationOptions`,
+  `getRequestOptions`), their verification (`verifyRegistration`, `verifyAuthentication`), and the record of a stored
+  key (`createCredentialRecord`); EdDSA, ES256 and RS256; user verification required, discoverable keys, no
+  attestation, `credProps` asked at enrolment.
+- `WebauthnConfig`: relying party identifier and origin, from the params or from the request; timeout, challenge
+  length and lifetime.
+- `PasskeyChallenges`: single-use challenges bound to their purpose (`ChallengePurpose::Enrol`, `Login`) and to their
+  owner, kept in the cache of the application (`yiisoft/cache`).
+- `PasskeyInterface` and `AbstractPasskey`: the passkey model, everything but its owner, which the application maps
+  on its own column.
+- `AbstractPasskeyMiddleware`: PSR-15 login middleware; the application gives how to find a passkey and how to
+  refuse, its handler receives the verified passkey.
+- `webauthn:refreshDevices <path>`: the AAGUID registry shipped in the package, icons written in the given directory,
+  models in `passkeyDevices` (`PasskeyDevice`).
+- Samples to copy: the migrations of `passkeys` and `passkeyDevices`, a `Passkey` model, a `PasskeyMiddleware`.
+- Yii configuration plugin: `WebauthnConfig` from the `blackcube/webauthn` params, the console command.
+- Documentation: `docs/` for developers, `llm-doc/` for LLMs, shipped in the package.
+- Tested against reference ceremonies captured with Chromium and verified by `@simplewebauthn/server`, on a real
+  database and a real Redis, no mock. PHP 8.2 or later.

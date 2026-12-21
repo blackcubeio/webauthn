@@ -47,6 +47,12 @@ $userId = $passkey->getOwnerId();
 | Login middleware | `AbstractPasskeyMiddleware`: what it verifies, what the application writes | [docs/middleware.md](docs/middleware.md) |
 | Devices | `webauthn:refreshDevices <path>`, `PasskeyDevice`, the AAGUID registry | [docs/devices.md](docs/devices.md) |
 
+## Related packages
+
+| Package | |
+|---|---|
+| [`@blackcube/aurelia-webauthn`](https://www.npmjs.com/package/@blackcube/aurelia-webauthn) ([GitHub](https://github.com/blackcubeio/aurelia-webauthn)) | the browser side for Aurelia 2: a service and two attributes that run the ceremonies |
+
 ## Tests
 
 ```bash

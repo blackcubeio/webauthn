@@ -44,7 +44,7 @@ The container must provide `Yiisoft\Cache\CacheInterface` (`yiisoft/cache` gives
 | `POST /auth/passkeys/challenge` | `issue(Login)` + `getRequestOptions()` |
 | `POST /auth/passkeys/token`, body `{challenge, credential}` | `PasskeyMiddleware` then the sign-in handler reading the attribute `passkey` |
 
-The browser side converts with `PublicKeyCredential.parseCreationOptionsFromJSON()` / `parseRequestOptionsFromJSON()` and posts `credential.toJSON()`.
+The browser side decodes the base64url fields into the native options and posts back the credential in base64url, `{challenge, credential}` / `{challenge, name, credential}`: `@blackcube/aurelia-webauthn` (npm) for Aurelia 2, checked against this package in Chromium.
 
 ## Tests
 

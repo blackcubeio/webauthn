@@ -9,9 +9,8 @@ Three classes, all built by the container:
 | `PasskeyChallenges` | the challenges waiting for their ceremony, in the cache of the application |
 
 Everything crosses the wire in the JSON forms of the browser API (`PublicKeyCredentialCreationOptionsJSON`,
-`RegistrationResponseJSON`…), bytes in base64url. The browser side turns them into the native options with
-`PublicKeyCredential.parseCreationOptionsFromJSON()` / `parseRequestOptionsFromJSON()` and sends back
-`credential.toJSON()`.
+`RegistrationResponseJSON`…), bytes in base64url. The browser side decodes them into the native options and sends back
+what the authenticator returned in the same form: `@blackcube/aurelia-webauthn` does it for an Aurelia 2 application.
 
 ## What the options ask
 

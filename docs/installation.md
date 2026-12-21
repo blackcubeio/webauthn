@@ -8,7 +8,7 @@ composer require blackcube/webauthn
 
 PHP 8.2 or later. Depends on `web-auth/webauthn-lib` (the verification), `yiisoft/active-record`, `yiisoft/db` and
 `yiisoft/event-dispatcher` (the models and their dates), `yiisoft/cache` (the challenges), `yiisoft/yii-console` (the
-command), `yiisoft/log` and `psr/log`, `psr/http-message` and `psr/http-server-middleware`.
+command), `psr/log`, `psr/http-message`, `psr/http-server-handler` and `psr/http-server-middleware`.
 
 ## The configuration plugin
 

@@ -12,7 +12,7 @@
 | Samples (namespace `App\`, not autoloaded) | `samples/Migrations/M000000000000CreatePasskeys.php`, `samples/Migrations/M000000000001CreatePasskeyDevices.php`, `samples/Models/Passkey.php`, `samples/Middlewares/PasskeyMiddleware.php` |
 | Data | `src/ExternalData/combined_aaguid.json` (AAGUID registry, 321 models, 5 723 115 bytes) |
 | Defaults | `timeout` 60000 ms, `challengeLength` 32 bytes, `challengeTtl` 120 s, `rpId` from the request host else `localhost`, `origin` from the request else `https://<rpId>` (`src/WebauthnConfig.php:26-66`, `config/common/di.php:16-25`) |
-| Requires | PHP ^8.2, `psr/http-message` ^2.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0, `web-auth/webauthn-lib` ^5.3, `yiisoft/active-record` ^1.1, `yiisoft/cache` ^3.2, `yiisoft/db` ^2.1, `yiisoft/event-dispatcher` ^1.1, `yiisoft/log` ^2.2, `yiisoft/yii-console` ^2.4 (`composer.json:26-38`) |
+| Requires | PHP ^8.2, `psr/http-message` ^2.0, `psr/http-server-handler` ^1.0, `psr/http-server-middleware` ^1.0, `psr/log` ^3.0, `web-auth/webauthn-lib` ^5.3, `yiisoft/active-record` ^1.1, `yiisoft/cache` ^3.2, `yiisoft/db` ^2.1, `yiisoft/event-dispatcher` ^1.1, `yiisoft/yii-console` ^2.4 (`composer.json:26-38`) |
 | Yii config | config-plugin (`config/configuration.php:11-22`): `params` (block `blackcube/webauthn`, all `null`), `di` (`WebauthnConfig` from the params), `params-console` (`webauthn:refreshDevices` for `yiisoft/yii-console`); `Webauthn` and `PasskeyChallenges` are autowired |
 | License | BSD-3-Clause |
 

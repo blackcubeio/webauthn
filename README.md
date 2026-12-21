@@ -1,8 +1,9 @@
 # blackcube/webauthn
 
-Passkeys for Yii3: the options of the two WebAuthn ceremonies, their verification, single-use challenges kept in the
+Passkeys for Yii3: the code of the passkey routes (enrolment, list, removal, login), single-use challenges kept in the
 cache of the application, a passkey model the application extends, a login middleware it extends, and a command that
-fills the catalogue of authenticator models. The application keeps its routes, its users and its session.
+fills the catalogue of authenticator models. The application gives its passkey model, calls the method of each route
+in its own handlers, and keeps its users and its session.
 
 Documentation: [docs/](docs/index.md) for developers, [llm-doc/](llm-doc/index.md) for LLMs — both shipped in the
 package.
@@ -19,13 +20,19 @@ command `webauthn:refreshDevices` in `yiisoft/yii-console`.
 ## Usage
 
 Copy the samples into the application: the migrations (`samples/Migrations`), the passkey model
-(`samples/Models/Passkey.php`) and the login middleware (`samples/Middlewares/PasskeyMiddleware.php`). Then:
+(`samples/Models/Passkey.php`), the ceremonies (`samples/Services/PasskeyCeremonies.php`) and the login middleware
+(`samples/Middlewares/PasskeyMiddleware.php`). Then each handler calls the method of its route:
 
 ```php
-// the browser asks for a login: options in JSON, the challenge kept in the cache
-$challenge = $passkeyChallenges->issue(ChallengePurpose::Login);
-$requestOptions = $webauthn->getRequestOptions($challenge, $request);
+$creationOptions = $passkeyCeremonies->enrolOptions($userId, $userHandle, $userName, $userDisplayName, $request);
+$passkey = $passkeyCeremonies->enrol($userId, $request->getParsedBody(), $request);     // null when refused
+$passkeysQuery = $passkeyCeremonies->queryPasskeys($userId);
+$removed = $passkeyCeremonies->remove($userId, $passkeyId);
+$requestOptions = $passkeyCeremonies->loginOptions($request);
+$passkey = $passkeyCeremonies->verify($request->getParsedBody(), $request);              // null when refused
 ```
+
+The login can also be verified by the middleware, in front of the handler that signs in:
 
 ```php
 // the browser posts {challenge, credential}: the middleware verifies it, the handler of the application signs in
@@ -42,9 +49,9 @@ $userId = $passkey->getOwnerId();
 
 | Topic | | |
 |---|---|---|
-| Ceremonies | `Webauthn`, `WebauthnConfig`, `PasskeyChallenges`: enrolment and login, step by step | [docs/ceremonies.md](docs/ceremonies.md) |
+| Ceremonies | `AbstractPasskeyCeremonies`, the routes; `Webauthn`, `WebauthnConfig`, `PasskeyChallenges` beneath | [docs/ceremonies.md](docs/ceremonies.md) |
 | Passkeys | `PasskeyInterface`, `AbstractPasskey`, the sample table and model | [docs/passkeys.md](docs/passkeys.md) |
-| Login middleware | `AbstractPasskeyMiddleware`: what it verifies, what the application writes | [docs/middleware.md](docs/middleware.md) |
+| Login middleware | `AbstractPasskeyMiddleware`: the login in front of a handler, what the application writes | [docs/middleware.md](docs/middleware.md) |
 | Devices | `webauthn:refreshDevices <path>`, `PasskeyDevice`, the AAGUID registry | [docs/devices.md](docs/devices.md) |
 
 ## Related packages

@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+The passkey routes are written in the package: the application gives its passkey class and calls, in each of its
+handlers, the method of the route.
+
+### Added
+
+- `AbstractPasskeyCeremonies`: `enrolOptions()`, `enrol()`, `queryPasskeys()`, `remove()`, `loginOptions()`,
+  `verify()`; the application implements `getPasskeyClass()`.
+- `PasskeyChallenges::issue()` keeps the user handle of an enrolment (`$userHandle`), `PendingChallenge::getUserHandle()`
+  gives it back.
+- Sample `samples/Services/PasskeyCeremonies.php`.
+
+### Changed
+
+- `AbstractPasskeyMiddleware` verifies the login with the ceremonies: its constructor takes an
+  `AbstractPasskeyCeremonies`; `getPasskey()`, `verify()` and the logger are removed, `refuse()` stays.
+- `Webauthn::verifyRegistration()` no longer takes `$userName` and `$userDisplayName`: the verification reads only the
+  user handle.
+
 ## [1.0.0] - 2026-12-21
 
 Initial release.

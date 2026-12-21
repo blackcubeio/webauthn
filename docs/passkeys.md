@@ -5,7 +5,7 @@ application decides who owns a passkey (a user, an administrator…) and the typ
 
 | | |
 |---|---|
-| `Interfaces\PasskeyInterface` | the contract: what the middleware and the application call |
+| `Interfaces\PasskeyInterface` | the contract: what the ceremonies and the application call |
 | `Models\AbstractPasskey` | the ActiveRecord: every column but the owner, `getById()`, the dates |
 | `samples/Models/Passkey.php` | the model of the application: the owner on its `userId` column |
 | `samples/Migrations/M000000000000CreatePasskeys.php` | the table |
@@ -68,6 +68,9 @@ types the property as a string.
 
 ## Reading and removing
 
+The ceremonies list and remove by owner (`queryPasskeys()`, `remove()`, see [ceremonies.md](ceremonies.md)). The
+model answers the same queries:
+
 ```php
 $passkeysQuery = Passkey::queryByOwnerId($userId)->andWhere([
     'active' => true,
@@ -75,15 +78,7 @@ $passkeysQuery = Passkey::queryByOwnerId($userId)->andWhere([
 $passkey = Passkey::getById($credentialId);   // null when unknown
 ```
 
-Before removing a passkey, check its owner: the id of a passkey is not a secret.
-
-```php
-$passkey = Passkey::getById($passkeyId);
-if ($passkey !== null && $passkey->getOwnerId() === $userId) {
-    $passkey->delete();
-}
-```
-
-Compare values of the same type: the sample answers an `int`, a JWT claim is often a string.
+`remove()` checks the owner before deleting, the id of a passkey is not a secret, and compares strictly: give the owner
+with the type of the model, the sample answers an `int` where a JWT claim is often a string.
 
 Removed from the table, the key stays in the authenticator, but it signs nothing in any more.

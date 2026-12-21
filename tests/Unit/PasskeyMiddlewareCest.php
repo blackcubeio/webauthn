@@ -12,6 +12,7 @@ namespace Blackcube\Webauthn\Tests\Unit;
 
 use App\Middlewares\PasskeyMiddleware;
 use App\Models\Passkey;
+use App\Services\PasskeyCeremonies;
 use Blackcube\Webauthn\Enums\ChallengePurpose;
 use Blackcube\Webauthn\Interfaces\PasskeyInterface;
 use Blackcube\Webauthn\Tests\Support\MysqlHelper;
@@ -52,6 +53,7 @@ class PasskeyMiddlewareCest
 
         if (self::$migrated === false) {
             ReferencePasskeys::migrate($db);
+            require_once dirname(__DIR__, 2) . '/samples/Services/PasskeyCeremonies.php';
             require_once dirname(__DIR__, 2) . '/samples/Middlewares/PasskeyMiddleware.php';
             self::$migrated = true;
         }
@@ -172,11 +174,12 @@ class PasskeyMiddlewareCest
     {
         $webauthnConfig = new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN);
 
-        return new PasskeyMiddleware(
+        $passkeyCeremonies = new PasskeyCeremonies(
             new Webauthn($webauthnConfig, new NullLogger()),
-            $this->createPasskeyChallenges(),
-            new ResponseFactory()
+            $this->createPasskeyChallenges()
         );
+
+        return new PasskeyMiddleware($passkeyCeremonies, new ResponseFactory());
     }
 
     private function createPasskeyChallenges(): ReferencePasskeyChallenges

@@ -10,15 +10,11 @@ declare(strict_types=1);
 
 namespace App\Middlewares;
 
-use App\Models\Passkey;
-use Blackcube\Webauthn\Interfaces\PasskeyInterface;
+use App\Services\PasskeyCeremonies;
 use Blackcube\Webauthn\Middlewares\AbstractPasskeyMiddleware;
-use Blackcube\Webauthn\PasskeyChallenges;
-use Blackcube\Webauthn\Webauthn;
 use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use Psr\Log\LoggerInterface;
 
 /**
  * Sample passkey login of the application, set in front of its own sign-in handler, which reads the verified
@@ -31,17 +27,10 @@ use Psr\Log\LoggerInterface;
 class PasskeyMiddleware extends AbstractPasskeyMiddleware
 {
     public function __construct(
-        Webauthn $webauthn,
-        PasskeyChallenges $passkeyChallenges,
+        PasskeyCeremonies $passkeyCeremonies,
         protected readonly ResponseFactoryInterface $responseFactory,
-        ?LoggerInterface $logger = null,
     ) {
-        parent::__construct($webauthn, $passkeyChallenges, $logger);
-    }
-
-    protected function getPasskey(string $credentialId): ?PasskeyInterface
-    {
-        return Passkey::getById($credentialId);
+        parent::__construct($passkeyCeremonies);
     }
 
     protected function refuse(ServerRequestInterface $request): ResponseInterface

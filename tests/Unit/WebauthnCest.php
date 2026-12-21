@@ -212,9 +212,7 @@ class WebauthnCest
         return $webauthn->verifyRegistration(
             $response,
             $challenge,
-            $referenceOptions['user']['id'],
-            $referenceOptions['user']['name'],
-            $referenceOptions['user']['displayName']
+            $referenceOptions['user']['id']
         );
     }
 

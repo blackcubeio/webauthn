@@ -73,6 +73,7 @@ The package plays no migration and declares no model of the application. `sample
 | `samples/Migrations/M000000000000CreatePasskeys.php` | the migrations of the application | the owner column (`userId bigint` here), its foreign key towards the users table |
 | `samples/Migrations/M000000000001CreatePasskeyDevices.php` | the migrations of the application | nothing |
 | `samples/Models/Passkey.php` | `src/Models/` | the owner column, see [passkeys.md](passkeys.md) |
+| `samples/Services/PasskeyCeremonies.php` | `src/Services/` | the passkey class, see [ceremonies.md](ceremonies.md) |
 | `samples/Middlewares/PasskeyMiddleware.php` | `src/Middlewares/` | how to refuse, see [middleware.md](middleware.md) |
 
 The samples are in the namespace `App\`: change it to the one of the application.

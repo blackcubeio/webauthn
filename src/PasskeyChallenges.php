@@ -39,15 +39,20 @@ class PasskeyChallenges
      * Draws a challenge for this purpose and keeps it for challengeTtl seconds.
      *
      * @param int|string|null $userId the owner who enrols, as the application identifies it, null for a login
+     * @param string|null $userHandle the user handle given to the authenticator, base64url, null for a login
      * @return string the challenge, base64url
      */
-    public function issue(ChallengePurpose $challengePurpose, int|string|null $userId = null): string
-    {
+    public function issue(
+        ChallengePurpose $challengePurpose,
+        int|string|null $userId = null,
+        ?string $userHandle = null,
+    ): string {
         $challengeBytes = random_bytes($this->webauthnConfig->getChallengeLength());
         $base64Challenge = strtr(base64_encode($challengeBytes), '+/', '-_');
         $challenge = rtrim($base64Challenge, '=');
         $this->cache->psr()->set($this->buildCacheKey($challenge, $challengePurpose), [
             'userId' => $userId,
+            'userHandle' => $userHandle,
         ], $this->webauthnConfig->getChallengeTtl());
 
         return $challenge;
@@ -64,7 +69,7 @@ class PasskeyChallenges
         $keptChallenge = $this->cache->psr()->get($cacheKey);
         if (is_array($keptChallenge) === true) {
             $this->cache->psr()->delete($cacheKey);
-            $pendingChallenge = new PendingChallenge($keptChallenge['userId']);
+            $pendingChallenge = new PendingChallenge($keptChallenge['userId'], $keptChallenge['userHandle'] ?? null);
         }
 
         return $pendingChallenge;

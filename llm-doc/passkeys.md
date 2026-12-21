@@ -48,5 +48,5 @@ Indexes `passkeys__userId_idx`, `passkeys__userHandle_idx`, `passkeys__aaguid_id
 ## Rules for the application
 
 - Remove a passkey only after `getOwnerId()` equals the signed-in user (same type: the sample answers `int`): the id is not a secret.
-- `active = false` refuses the login (`AbstractPasskeyMiddleware`, `src/Middlewares/AbstractPasskeyMiddleware.php:88`); deleting the row does too.
+- `active = false` refuses the login (`AbstractPasskeyCeremonies::verify()`, `src/AbstractPasskeyCeremonies.php:229`); deleting the row does too.
 - Columns hold base64url without padding, as the JSON contract; `transports` joined by `,`.

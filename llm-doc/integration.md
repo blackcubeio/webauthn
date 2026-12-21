@@ -2,8 +2,8 @@
 
 ## Split
 
-- Package: `Webauthn`, `WebauthnConfig`, `PasskeyChallenges`, the passkey contract and abstract model, the abstract login middleware, `PasskeyDevice`, the command, the registry, the samples. No route, no handler, no migration played, no user model.
-- Application: the params, a persistent PSR-16 handler under `yiisoft/cache`, the migrations and models copied from `samples/` (owner column, foreign key to its users), its `PasskeyMiddleware`, its handlers (enrolment options and completion, login options, sign-in after the middleware, list and removal), the request body parser, the session or token, running `webauthn:refreshDevices`.
+- Package: the abstract ceremonies (the code of the routes), `Webauthn`, `WebauthnConfig`, `PasskeyChallenges`, the passkey contract and abstract model, the abstract login middleware, `PasskeyDevice`, the command, the registry, the samples. No route, no handler, no migration played, no user model.
+- Application: the params, a persistent PSR-16 handler under `yiisoft/cache`, the migrations and models copied from `samples/` (owner column, foreign key to its users), its `PasskeyCeremonies` and `PasskeyMiddleware`, its handlers (each calls the method of its route and answers), the request body parser, the session or token, running `webauthn:refreshDevices`.
 
 ## Installation
 
@@ -35,24 +35,26 @@ The container must provide `Yiisoft\Cache\CacheInterface` (`yiisoft/cache` gives
 
 ## Routes (application, paths free)
 
-| Route | Handler of the application |
-|---|---|
-| `POST /account/passkeys/challenge` (signed in) | `issue(Enrol, $userId)` + `getCreationOptions()` |
-| `POST /account/passkeys` (signed in), body `{challenge, name, credential}` | `take(Enrol)` + owner check + `verifyRegistration()` + new `Passkey` |
-| `GET /account/passkeys` (signed in) | `Passkey::queryByOwnerId($userId)` |
-| `DELETE /account/passkeys/{id}` (signed in) | `getById()` + owner check + `delete()` |
-| `POST /auth/passkeys/challenge` | `issue(Login)` + `getRequestOptions()` |
-| `POST /auth/passkeys/token`, body `{challenge, credential}` | `PasskeyMiddleware` then the sign-in handler reading the attribute `passkey` |
+| Route | Handler of the application calls | Answer of the handler (its choice) |
+|---|---|---|
+| `POST /account/passkeys/challenge` (signed in) | `enrolOptions($userId, $userHandle, $userName, $userDisplayName, $request)` | the options as JSON |
+| `POST /account/passkeys` (signed in), body `{challenge, name, credential}` | `enrol($userId, $request->getParsedBody(), $request)` | `null` → 422, else the passkey |
+| `GET /account/passkeys` (signed in) | `queryPasskeys($userId)` | the list |
+| `DELETE /account/passkeys/{id}` (signed in) | `remove($userId, $id)` | `false` → 404, else 204 |
+| `POST /auth/passkeys/challenge` | `loginOptions($request)` | the options as JSON |
+| `POST /auth/passkeys/token`, body `{challenge, credential}` | `verify($request->getParsedBody(), $request)`, or `PasskeyMiddleware` then the attribute `passkey` | `null` → 401, else the session or token |
+
+The owner is the one of the session or the token of the application, never a value of the body.
 
 The browser side decodes the base64url fields into the native options and posts back the credential in base64url, `{challenge, credential}` / `{challenge, name, credential}`: `@blackcube/aurelia-webauthn` (npm) for Aurelia 2, checked against this package in Chromium.
 
 ## Tests
 
-- Codeception, suite `Unit` (`tests/Unit.suite.yml`, module `Asserts`), bootstrap loads `.env` (`tests/_bootstrap.php`). On 2026-12-20: `WebauthnCest` 7, `PasskeyChallengesCest` 6, `PasskeyCest` 4, `PasskeyMiddlewareCest` 6, `RefreshDevicesCest` 3 — 26 tests, 2090 assertions. No mock.
+- Codeception, suite `Unit` (`tests/Unit.suite.yml`, module `Asserts`), bootstrap loads `.env` (`tests/_bootstrap.php`). On 2026-12-21: `WebauthnCest` 7, `PasskeyChallengesCest` 6, `PasskeyCest` 4, `PasskeyCeremoniesCest` 7, `PasskeyMiddlewareCest` 6, `RefreshDevicesCest` 3 — 33 tests, 2163 assertions. No mock.
 - MySQL: `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` in `.env` (gitignored); table prefix `webauthn_` (`tests/Support/MysqlHelper.php`); the sample migrations are reverted then played at each run (`tests/Support/ReferencePasskeys.php::migrate()`, `RefreshDevicesCest::_before()`).
 - Redis: `127.0.0.1:6379`, a new `Cache(new RedisCache(...))` per step, so a challenge is only found if the cache outlives the instance.
 - Reference: `tests/Support/ReferenceCeremonies.php` (constants `ES256`, `RS256`, `EDDSA`, `ALL`, `RP_ID` `webauthn.test`, `ORIGIN` `https://webauthn.test`, `USER_ID`), captured by `tests/Support/capture.cjs` (Chromium virtual authenticator ctap2/internal/resident/UV, verified by `@simplewebauthn/server` 14.0.3): enrolment then login per algorithm, user id `42` (handle `NDI`), AAGUID `01020304-0506-0708-0102-030405060708`, counter 1 then 2, with the refusals of the reference.
-- `tests/Support/ReferencePasskeyChallenges.php` extends `PasskeyChallenges` with `keep()`: puts the fixed reference challenges in Redis.
+- `tests/Support/ReferencePasskeyChallenges.php` extends `PasskeyChallenges` with `keep()`: puts the fixed reference challenges in Redis, with their owner and user handle for an enrolment.
 
 ```bash
 composer install

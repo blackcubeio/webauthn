@@ -7,10 +7,11 @@ The package is built to be extended, not configured: nothing is `final`, members
 | Class | Must implement | Can override |
 |---|---|---|
 | `AbstractPasskey` | `getOwnerId()`, `setOwnerId()`, `static queryByOwnerId()`, the owner property | `tableName()`, more columns and their accessors |
-| `AbstractPasskeyMiddleware` | `getPasskey()`, `refuse()` | `verify()` (other body shape), `withPasskey()` (other attribute), `PASSKEY_ATTRIBUTE`, the constructor (inject what `refuse()` needs, forward the three parent arguments) |
+| `AbstractPasskeyCeremonies` | `getPasskeyClass()` | every route method (`enrolOptions()`, `enrol()`, `queryPasskeys()`, `remove()`, `loginOptions()`, `verify()`: other body shape, more checks), `splitTransports()`, `encodeBase64Url()`, `EMPTY_AAGUID` |
+| `AbstractPasskeyMiddleware` | `refuse()` | `withPasskey()` (other attribute), `PASSKEY_ATTRIBUTE`, the constructor (inject what `refuse()` needs, forward the ceremonies to the parent) |
 | `PasskeyDevice` | | `tableName()`, more columns |
 | `RefreshDevicesCommand` | | `getPasskeyDeviceClass()` (its own `PasskeyDevice`), `readRegistry()` (another registry), `cleanIcons()`, `writeIcon()`, `saveDevices()`; register it under `webauthn:refreshDevices` in the console params of the application |
-| `PasskeyChallenges` | | `CACHE_KEY_PREFIX` (read through `static::`, `src/PasskeyChallenges.php:78`), `buildCacheKey()`, `issue()`, `take()`; `$cache` and `$webauthnConfig` are protected (the tests add `keep()` this way) |
+| `PasskeyChallenges` | | `CACHE_KEY_PREFIX` (read through `static::`, `src/PasskeyChallenges.php:83`), `buildCacheKey()`, `issue()`, `take()`; `$cache` and `$webauthnConfig` are protected (the tests add `keep()` this way) |
 | `Webauthn` | | `buildCreationOptions()`, `buildRequestOptions()`, `buildCeremonyStepManagerFactory()` (origins, algorithms), `toPublicKeyCredential()`, `toArray()` |
 | `WebauthnConfig` | | the getters (e.g. several origins from one setting) |
 
@@ -36,5 +37,5 @@ Conventions of the existing code to copy: one exit per method (a result variable
 |---|---|
 | encoding | base64url without padding, the browser API and the stored columns depend on it |
 | the challenge compared | always the server's copy, taken once |
-| routes, handlers, migrations played | none in the package: the application's |
+| routes, handlers, migrations played | none in the package: the application's; the package gives the code each handler calls |
 | the owner type | `int\|string` in the contract; the column is the application's |

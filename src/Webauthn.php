@@ -122,7 +122,8 @@ class Webauthn
 
     /**
      * Verifies a registration against the challenge the server issued for this user. Null when it does not verify:
-     * the reason goes to the log.
+     * the reason goes to the log. The options are rebuilt for the check with the user handle alone: the library reads
+     * no other value of the user, the names stay empty.
      *
      * @param array<string, mixed> $credential the credential the browser returned, in its JSON form
      * @param string $challenge the challenge issued by the server, base64url
@@ -132,8 +133,6 @@ class Webauthn
         array $credential,
         string $challenge,
         string $userHandle,
-        string $userName,
-        string $userDisplayName,
         ?ServerRequestInterface $request = null,
     ): ?CredentialRecord {
         $credentialRecord = null;
@@ -144,8 +143,8 @@ class Webauthn
                 $creationOptions = $this->buildCreationOptions(
                     $challenge,
                     $userHandle,
-                    $userName,
-                    $userDisplayName,
+                    '',
+                    '',
                     [],
                     $request
                 );

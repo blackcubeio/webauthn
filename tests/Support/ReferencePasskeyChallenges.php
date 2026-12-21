@@ -23,10 +23,15 @@ use Blackcube\Webauthn\PasskeyChallenges;
  */
 class ReferencePasskeyChallenges extends PasskeyChallenges
 {
-    public function keep(string $challenge, ChallengePurpose $challengePurpose, int|string|null $userId = null): void
-    {
+    public function keep(
+        string $challenge,
+        ChallengePurpose $challengePurpose,
+        int|string|null $userId = null,
+        ?string $userHandle = null,
+    ): void {
         $this->cache->psr()->set($this->buildCacheKey($challenge, $challengePurpose), [
             'userId' => $userId,
+            'userHandle' => $userHandle,
         ], $this->webauthnConfig->getChallengeTtl());
     }
 }

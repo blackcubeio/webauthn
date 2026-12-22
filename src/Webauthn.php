@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -50,7 +50,7 @@ use Webauthn\Util\Base64;
  * the browser announces: the caller gives the one the server issued. The name of the relying party is left empty, as
  * web-auth/webauthn-lib 5.3 asks: it serializes the relying party identifier in its place.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

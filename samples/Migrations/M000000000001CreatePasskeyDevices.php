@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -21,7 +21,7 @@ use Yiisoft\Db\Schema\Column\ColumnBuilder;
  * passkeys.aaguid has no foreign key towards this table: a passkey keeps the model its authenticator announced, known
  * to the registry or not yet, and the application resolves it when it displays the passkey.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

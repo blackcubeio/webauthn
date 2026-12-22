@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+### Changed
+
+- The major version follows the Blackcube 2.0.0 packages.
+- `PasskeyChallenges::__construct()` receives the `Yiisoft\Session\SessionInterface` of the container, between the
+  cache and the `WebauthnConfig`.
+
 ### Fixed
 
 - Without a cache (the `ArrayCache` `yiisoft/cache` defines by default), the challenges were lost at the end of the

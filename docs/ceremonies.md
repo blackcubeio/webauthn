@@ -9,7 +9,7 @@ what it wants (a status, a token, a session).
 | `AbstractPasskeyCeremonies` | the routes: enrolment, list, removal, login |
 | `Webauthn` | the options the browser gives the authenticator, and the verification of what it returns |
 | `WebauthnConfig` | relying party identifier, origin, timeout, challenge length and lifetime (see [installation.md](installation.md)) |
-| `PasskeyChallenges` | the challenges waiting for their ceremony, in the cache of the application |
+| `PasskeyChallenges` | the challenges waiting for their ceremony, in the cache of the application, in the session when it has none |
 
 Everything crosses the wire in the JSON forms of the browser API (`PublicKeyCredentialCreationOptionsJSON`,
 `RegistrationResponseJSON`…), bytes in base64url. The browser side decodes them into the native options and sends back
@@ -98,7 +98,7 @@ $userHandle = rtrim(strtr(base64_encode((string) $userId), '+/', '-_'), '=');
 
 `enrol()` reads the body `{challenge, name, credential}` and:
 
-1. takes the challenge from the cache (`ChallengePurpose::Enrol`): it serves once;
+1. takes the challenge from the cache or the session (`ChallengePurpose::Enrol`): it serves once;
 2. refuses a challenge issued for another owner;
 3. verifies the registration;
 4. stores the passkey: owner, name of the body, credential id, public key, user handle of the challenge, counter,
@@ -119,7 +119,7 @@ authenticator offers the ones it holds for this domain, and naming them would te
 
 `verify()` reads the body `{challenge, credential}` and:
 
-1. takes the challenge from the cache (`ChallengePurpose::Login`): it serves once;
+1. takes the challenge from the cache or the session (`ChallengePurpose::Login`): it serves once;
 2. finds the passkey by the credential id, and refuses it when unknown or inactive;
 3. verifies the signature against the public key and the counter of the passkey;
 4. saves the new counter, and answers the passkey.

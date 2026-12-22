@@ -80,13 +80,15 @@ Options (`src/Webauthn.php:249-300`): `rp` = `{name: '', id: rpId}`, `pubKeyCred
 
 ## PasskeyChallenges
 
-`new PasskeyChallenges(Yiisoft\Cache\CacheInterface $cache, WebauthnConfig $webauthnConfig)` (`src/PasskeyChallenges.php:32-36`); reads and writes through `$cache->psr()`.
+`new PasskeyChallenges(Psr\SimpleCache\CacheInterface $cache, Yiisoft\Session\SessionInterface $session, WebauthnConfig $webauthnConfig)` (`src/PasskeyChallenges.php:36-41`). The store is the cache, unless it is the `Yiisoft\Cache\ArrayCache` `yiisoft/cache` binds by default (no cache): then the session, key `webauthn_challenges` (`SESSION_KEY`), an array `cacheKey => ['userId', 'userHandle', 'expiresAt']` (`isCacheKept()`, `:133-136`).
 
 | Method | Behaviour |
 |---|---|
-| `issue(ChallengePurpose $purpose, int\|string\|null $userId = null, ?string $userHandle = null): string` | `random_bytes(challengeLength)` → base64url; `cache->psr()->set(key, ['userId' => $userId, 'userHandle' => $userHandle], challengeTtl)` (`:45-59`) |
-| `take(string $challenge, ChallengePurpose $purpose): ?PendingChallenge` | `cache->psr()->get(key)`; if an array, `cache->psr()->delete(key)` and `new PendingChallenge($userId, $userHandle ?? null)`; else `null` (`:65-76`) |
-| `buildCacheKey()` (protected) | `'webauthn_challenge_' . purpose . '_' . sha256(challenge)` (`:81-84`); no `:` nor `{}()/\@` — `RedisCache` refuses them |
+| `issue(ChallengePurpose $purpose, int\|string\|null $userId = null, ?string $userHandle = null): string` | `random_bytes(challengeLength)` → base64url, then `keepChallenge()` (`:50-61`) |
+| `take(string $challenge, ChallengePurpose $purpose): ?PendingChallenge` | cache: `get(key)`, if an array `delete(key)`; session: the entry is removed from the array, refused when `expiresAt < time()`; then `new PendingChallenge($userId, $userHandle ?? null)`, else `null` (`:67-92`) |
+| `keepChallenge()` (protected) | cache: `set(key, ['userId', 'userHandle'], challengeTtl)`; session: the expired entries dropped, the new one added with `expiresAt = time() + challengeTtl` (`:98-127`) |
+| `isCacheKept()` (protected) | `false` when `$cache` is an `ArrayCache` (`:133-136`) |
+| `buildCacheKey()` (protected) | `'webauthn_challenge_' . purpose . '_' . sha256(challenge)` (`:141-144`); no `:` nor `{}()/\@` — `RedisCache` refuses them; also the key in the session array |
 
 `PendingChallenge` (`src/PendingChallenge.php:21`): `getUserId(): int|string|null` — the owner given to `issue()`; `getUserHandle(): ?string` (`:37`) — the user handle given to `issue()`, stored with the passkey.
 
@@ -97,4 +99,4 @@ Options (`src/Webauthn.php:249-300`): `rp` = `{name: '', id: rpId}`, `pubKeyCred
 | registration | other challenge, other origin, other rpId (`Unexpected RP ID hash` in the reference), an assertion posted as a registration, a challenge issued for another owner, a challenge never issued, a challenge already taken, a body without credential |
 | authentication | other challenge, other origin, altered signature, counter not above the stored one, an attestation posted as an assertion, a challenge already taken |
 
-Counter rule of `web-auth/webauthn-lib` (`CeremonyStep/CheckCounter.php:41`): not checked when both the stored and the response counters are 0.
+Counter rule of `web-auth/webauthn-lib` (`vendor/web-auth/webauthn-lib/src/CeremonyStep/CheckCounter.php:41`): not checked when both the stored and the response counters are 0.

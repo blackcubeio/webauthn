@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -29,7 +29,7 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use Psr\Log\NullLogger;
-use Yiisoft\Cache\Cache;
+use Yiisoft\Session\Session;
 use Yiisoft\Cache\Redis\RedisCache;
 use Yiisoft\Db\Connection\ConnectionProvider;
 
@@ -37,7 +37,7 @@ use Yiisoft\Db\Connection\ConnectionProvider;
  * Tests of the sample PasskeyMiddleware on the real test base and the local Redis: the reference logins go through
  * it to the handler with their passkey, every other one is refused before the handler.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -190,7 +190,7 @@ class PasskeyMiddlewareCest
             'port' => 6379,
         ]));
 
-        return new ReferencePasskeyChallenges(new Cache($redisCache), new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
+        return new ReferencePasskeyChallenges($redisCache, new Session(), new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
     }
 
     private function createLoginRequest(string $challenge, array $credential): ServerRequestInterface

@@ -28,7 +28,7 @@ application keeps the rest: its routes and handlers, its users, how it signs a u
 
 | File | Topic |
 |---|---|
-| [installation.md](installation.md) | Install, the configuration plugin, the params, the cache, the samples, the tests |
+| [installation.md](installation.md) | Install, the configuration plugin, the params, the cache or the session, the samples, the tests |
 | [ceremonies.md](ceremonies.md) | `AbstractPasskeyCeremonies`, the routes; `Webauthn`, `WebauthnConfig`, `PasskeyChallenges` beneath |
 | [passkeys.md](passkeys.md) | `PasskeyInterface`, `AbstractPasskey`, the sample table and model |
 | [middleware.md](middleware.md) | `AbstractPasskeyMiddleware`: the login in front of a handler, what the application writes |
@@ -51,8 +51,8 @@ application keeps the rest: its routes and handlers, its users, how it signs a u
   examples.
 - **Bytes travel in base64url**, without padding: challenges, credential ids, public keys, user handles. These are also
   the values stored in the table.
-- **The challenge is the server's copy.** A verification takes the challenge from the cache, never the one the browser
-  announces; it is removed at its first presentation, verified or not.
+- **The challenge is the server's copy.** A verification takes the challenge from the cache (or the session), never
+  the one the browser announces; it is removed at its first presentation, verified or not.
 - **`null` is "refused".** `enrol()`, `verify()`, `verifyRegistration()`, `verifyAuthentication()`, `take()` answer
   `null`, never throw for a wrong ceremony; the reason goes to the log.
 - **Same answers as the reference.** The tests replay ceremonies captured with Chromium and verified by

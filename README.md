@@ -1,9 +1,9 @@
 # blackcube/webauthn
 
 Passkeys for Yii3: the code of the passkey routes (enrolment, list, removal, login), single-use challenges kept in the
-cache of the application, a passkey model the application extends, a login middleware it extends, and a command that
-fills the catalogue of authenticator models. The application gives its passkey model, calls the method of each route
-in its own handlers, and keeps its users and its session.
+cache of the application (in the session when it has none), a passkey model the application extends, a login
+middleware it extends, and a command that fills the catalogue of authenticator models. The application gives its
+passkey model, calls the method of each route in its own handlers, and keeps its users and its session.
 
 Documentation: [docs/](docs/index.md) for developers, [llm-doc/](llm-doc/index.md) for LLMs — both shipped in the
 package.

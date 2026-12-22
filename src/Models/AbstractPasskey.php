@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -24,7 +24,7 @@ use Yiisoft\ActiveRecord\Trait\EventsTrait;
  * The values are kept as the JSON contract carries them: credential identifier, public key and user handle in
  * base64url, transports separated by commas. The dates are set on the properties, so they hold in the child class.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */

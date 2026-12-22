@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -22,7 +22,7 @@ use Blackcube\Webauthn\Webauthn;
 use Blackcube\Webauthn\WebauthnConfig;
 use Predis\Client;
 use Psr\Log\NullLogger;
-use Yiisoft\Cache\Cache;
+use Yiisoft\Session\Session;
 use Yiisoft\Cache\Redis\RedisCache;
 use Yiisoft\Db\Connection\ConnectionProvider;
 
@@ -30,7 +30,7 @@ use Yiisoft\Db\Connection\ConnectionProvider;
  * Tests of the sample PasskeyCeremonies on the real test base and the local Redis: the options of an enrolment, the
  * enrolment of the reference registrations, the list and the removal by owner, the options of a login, the login.
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -188,7 +188,7 @@ class PasskeyCeremoniesCest
             'port' => 6379,
         ]));
 
-        return new ReferencePasskeyChallenges(new Cache($redisCache), new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
+        return new ReferencePasskeyChallenges($redisCache, new Session(), new WebauthnConfig(ReferenceCeremonies::RP_ID, ReferenceCeremonies::ORIGIN));
     }
 
     /**

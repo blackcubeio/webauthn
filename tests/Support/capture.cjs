@@ -9,7 +9,7 @@
  * Run with both modules on the path:
  * NODE_PATH=<node_modules with playwright>:<node_modules with @simplewebauthn/server> node tests/Support/capture.cjs
  *
- * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @copyright 2010-2027 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
  * @link https://www.blackcube.io
  */
@@ -247,7 +247,7 @@ function referenceClassOf(capturedAt, browserVersion, ceremonies) {
         'declare(strict_types=1);',
         '',
         '/**',
-        ' * @copyright 2010-2026 Blackcube - Philippe Gaultier',
+        ' * @copyright 2010-2027 Blackcube - Philippe Gaultier',
         ' * @license https://www.blackcube.io/license',
         ' * @link https://www.blackcube.io',
         ' */',
@@ -261,7 +261,7 @@ function referenceClassOf(capturedAt, browserVersion, ceremonies) {
         ' * library refused, with its message. They are the contract this package has to keep. Written by',
         ' * tests/Support/capture.cjs.',
         ' *',
-        ' * @copyright 2010-2026 Blackcube - Philippe Gaultier',
+        ' * @copyright 2010-2027 Blackcube - Philippe Gaultier',
         ' * @license https://www.blackcube.io/license',
         ' * @link https://www.blackcube.io',
         ' */',

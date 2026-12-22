@@ -3,7 +3,7 @@
 ## Split
 
 - Package: the abstract ceremonies (the code of the routes), `Webauthn`, `WebauthnConfig`, `PasskeyChallenges`, the passkey contract and abstract model, the abstract login middleware, `PasskeyDevice`, the command, the registry, the samples. No route, no handler, no migration played, no user model.
-- Application: the params, a persistent PSR-16 handler under `yiisoft/cache`, the migrations and models copied from `samples/` (owner column, foreign key to its users), its `PasskeyCeremonies` and `PasskeyMiddleware`, its handlers (each calls the method of its route and answers), the request body parser, the session or token, running `webauthn:refreshDevices`.
+- Application: the params, a persistent PSR-16 handler (else the session keeps the challenges), the migrations and models copied from `samples/` (owner column, foreign key to its users), its `PasskeyCeremonies` and `PasskeyMiddleware`, its handlers (each calls the method of its route and answers), the request body parser, the session or token, running `webauthn:refreshDevices`.
 
 ## Installation
 
@@ -31,7 +31,7 @@ The archive excludes `tests`, `codeception.yml`, `composer.lock`, `docs/blackcub
 ],
 ```
 
-The container must provide `Yiisoft\Cache\CacheInterface` (`yiisoft/cache` gives `Cache`, over the `Psr\SimpleCache\CacheInterface` it defines as `ArrayCache` in `vendor/yiisoft/cache/config/di.php:7`: the application redefines it as `RedisCache` or a database cache) and `Psr\Log\LoggerInterface`; the models need the `ConnectionProvider` of `yiisoft/db`.
+The container must provide `Psr\SimpleCache\CacheInterface` (`yiisoft/cache` defines it as `ArrayCache` in `vendor/yiisoft/cache/config/di.php:7`: the application redefines it as `RedisCache` or a database cache, or keeps it and the challenges go to the session), `Yiisoft\Session\SessionInterface` (`yiisoft/session`; its `SessionMiddleware` wraps the ceremony routes when there is no cache) and `Psr\Log\LoggerInterface`; the models need the `ConnectionProvider` of `yiisoft/db`.
 
 ## Routes (application, paths free)
 
@@ -50,11 +50,11 @@ The browser side decodes the base64url fields into the native options and posts 
 
 ## Tests
 
-- Codeception, suite `Unit` (`tests/Unit.suite.yml`, module `Asserts`), bootstrap loads `.env` (`tests/_bootstrap.php`). On 2026-12-21: `WebauthnCest` 7, `PasskeyChallengesCest` 6, `PasskeyCest` 4, `PasskeyCeremoniesCest` 7, `PasskeyMiddlewareCest` 6, `RefreshDevicesCest` 3 — 33 tests, 2163 assertions. No mock.
+- Codeception, suite `Unit` (`tests/Unit.suite.yml`, module `Asserts`), bootstrap loads `.env` (`tests/_bootstrap.php`). On 2026-12-22: `WebauthnCest` 7, `PasskeyChallengesCest` 10, `PasskeyCest` 4, `PasskeyCeremoniesCest` 7, `PasskeyMiddlewareCest` 6, `RefreshDevicesCest` 3 — 37 tests, 2173 assertions. No mock.
 - MySQL: `DB_DRIVER`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USER`, `DB_PASSWORD` in `.env` (gitignored); table prefix `webauthn_` (`tests/Support/MysqlHelper.php`); the sample migrations are reverted then played at each run (`tests/Support/ReferencePasskeys.php::migrate()`, `RefreshDevicesCest::_before()`).
-- Redis: `127.0.0.1:6379`, a new `Cache(new RedisCache(...))` per step, so a challenge is only found if the cache outlives the instance.
+- Redis: `127.0.0.1:6379`, a new `RedisCache` per step, so a challenge is only found if the cache outlives the instance. Without cache: a new `ArrayCache` per step and one native `Session` for the run, so a challenge is only found in the session (`PasskeyChallengesCest`).
 - Reference: `tests/Support/ReferenceCeremonies.php` (constants `ES256`, `RS256`, `EDDSA`, `ALL`, `RP_ID` `webauthn.test`, `ORIGIN` `https://webauthn.test`, `USER_ID`), captured by `tests/Support/capture.cjs` (Chromium virtual authenticator ctap2/internal/resident/UV, verified by `@simplewebauthn/server` 14.0.3): enrolment then login per algorithm, user id `42` (handle `NDI`), AAGUID `01020304-0506-0708-0102-030405060708`, counter 1 then 2, with the refusals of the reference.
-- `tests/Support/ReferencePasskeyChallenges.php` extends `PasskeyChallenges` with `keep()`: puts the fixed reference challenges in Redis, with their owner and user handle for an enrolment.
+- `tests/Support/ReferencePasskeyChallenges.php` extends `PasskeyChallenges` with `keep()`: puts the fixed reference challenges in Redis through `keepChallenge()`, with their owner and user handle for an enrolment.
 
 ```bash
 composer install

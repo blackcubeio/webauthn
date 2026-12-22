@@ -11,7 +11,7 @@ The package is built to be extended, not configured: nothing is `final`, members
 | `AbstractPasskeyMiddleware` | `refuse()` | `withPasskey()` (other attribute), `PASSKEY_ATTRIBUTE`, the constructor (inject what `refuse()` needs, forward the ceremonies to the parent) |
 | `PasskeyDevice` | | `tableName()`, more columns |
 | `RefreshDevicesCommand` | | `getPasskeyDeviceClass()` (its own `PasskeyDevice`), `readRegistry()` (another registry), `cleanIcons()`, `writeIcon()`, `saveDevices()`; register it under `webauthn:refreshDevices` in the console params of the application |
-| `PasskeyChallenges` | | `CACHE_KEY_PREFIX` (read through `static::`, `src/PasskeyChallenges.php:83`), `buildCacheKey()`, `issue()`, `take()`; `$cache` and `$webauthnConfig` are protected (the tests add `keep()` this way) |
+| `PasskeyChallenges` | | `CACHE_KEY_PREFIX` and `SESSION_KEY` (read through `static::`, `src/PasskeyChallenges.php:33-34`), `buildCacheKey()`, `keepChallenge()`, `isCacheKept()` (another rule for choosing the session), `issue()`, `take()`; `$cache`, `$session` and `$webauthnConfig` are protected (the tests add `keep()` on `keepChallenge()`) |
 | `Webauthn` | | `buildCreationOptions()`, `buildRequestOptions()`, `buildCeremonyStepManagerFactory()` (origins, algorithms), `toPublicKeyCredential()`, `toArray()` |
 | `WebauthnConfig` | | the getters (e.g. several origins from one setting) |
 

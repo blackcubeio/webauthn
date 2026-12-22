@@ -29,11 +29,13 @@
         "psr/http-server-handler": "^1.0",
         "psr/http-server-middleware": "^1.0",
         "psr/log": "^3.0",
+        "psr/simple-cache": "^2.0 || ^3.0",
         "web-auth/webauthn-lib": "^5.3",
         "yiisoft/active-record": "^1.1",
         "yiisoft/cache": "^3.2",
         "yiisoft/db": "^2.1",
         "yiisoft/event-dispatcher": "^1.1",
+        "yiisoft/session": "^3.0",
         "yiisoft/yii-console": "^2.4"
     },
     "require-dev": {
@@ -58,7 +60,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-devel": "1.x-dev"
+            "dev-devel": "2.x-dev"
         },
         "config-plugin-file": "config/configuration.php"
     },

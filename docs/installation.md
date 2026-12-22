@@ -7,8 +7,9 @@ composer require blackcube/webauthn
 ```
 
 PHP 8.2 or later. Depends on `web-auth/webauthn-lib` (the verification), `yiisoft/active-record`, `yiisoft/db` and
-`yiisoft/event-dispatcher` (the models and their dates), `yiisoft/cache` (the challenges), `yiisoft/yii-console` (the
-command), `psr/log`, `psr/http-message`, `psr/http-server-handler` and `psr/http-server-middleware`.
+`yiisoft/event-dispatcher` (the models and their dates), `yiisoft/cache`, `psr/simple-cache` and `yiisoft/session` (the
+challenges), `yiisoft/yii-console` (the command), `psr/log`, `psr/http-message`, `psr/http-server-handler` and
+`psr/http-server-middleware`.
 
 ## The configuration plugin
 
@@ -20,8 +21,8 @@ The package ships a configuration for `yiisoft/config` (`config/configuration.ph
 | `config/common/di.php` | `WebauthnConfig` in the container, built from the params; `null` means the default |
 | `config/console/params.php` | the command `webauthn:refreshDevices` for `yiisoft/yii-console` |
 
-`Webauthn` and `PasskeyChallenges` need no definition: the container builds them with the `LoggerInterface` and the
-`CacheInterface` of the application.
+`Webauthn` and `PasskeyChallenges` need no definition: the container builds them with the `LoggerInterface`, the
+`Psr\SimpleCache\CacheInterface` and the `SessionInterface` of the application.
 
 ## Params
 
@@ -47,13 +48,11 @@ The package ships a configuration for `yiisoft/config` (`config/configuration.ph
 
 Behind a proxy, the request may not carry the public host: set `rpId` and `origin`.
 
-## The cache
+## The cache or the session
 
-`PasskeyChallenges` keeps the challenges in the `Yiisoft\Cache\CacheInterface` of the container. A challenge is
-issued by one request and taken by the next one: the cache must outlive the request. `yiisoft/cache` builds
-`Yiisoft\Cache\Cache` on the `Psr\SimpleCache\CacheInterface` of the container, which it defines as an `ArrayCache`
-(`vendor/yiisoft/cache/config/di.php`): that one loses every challenge, the application defines a persistent one, a
-`RedisCache` (`yiisoft/cache-redis`) or a database cache:
+A challenge is issued by one request and taken by the next one: it must outlive the request. `PasskeyChallenges`
+keeps it in the `Psr\SimpleCache\CacheInterface` of the container when the application defines one, a `RedisCache`
+(`yiisoft/cache-redis`) or a database cache:
 
 ```php
 use Psr\SimpleCache\CacheInterface;
@@ -63,6 +62,11 @@ return [
     CacheInterface::class => RedisCache::class,
 ];
 ```
+
+Without a cache, the container gives the `ArrayCache` `yiisoft/cache` defines by default
+(`vendor/yiisoft/cache/config/di.php`), which forgets everything at the end of the request: the challenges are then
+kept in the session (`webauthn_challenges`), each with its lifetime, the expired ones dropped at each new challenge. The
+`SessionMiddleware` of `yiisoft/session` must then wrap the routes of the ceremonies.
 
 ## The samples
 
